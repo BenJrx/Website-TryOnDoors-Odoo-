@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="website_menu_tryon" model="website.menu">
+        <field name="name">Virtual Try-On</field>
+        <field name="url">/tryon</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+    <template id="tryon_assets" name="TryOn Assets">
+        <xpath expr="." position="inside">
+            <style>
+                .locked-overlay-parent {
+                    position: relative;
+                }
+                
+                .locked-overlay {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(26, 26, 26, 0.85);
+                    backdrop-filter: blur(2px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 100;
+                    border-radius: 12px;
+                    cursor: not-allowed;
+                }
+                
+                .locked-overlay i {
+                    font-size: 4rem;
+                    color: #d4af37;
+                    opacity: 0.6;
+                    animation: pulse-lock 2s ease-in-out infinite;
+                }
+                
+                @keyframes pulse-lock {
+                    0%, 100% {
+                        transform: scale(1);
+                        opacity: 0.6;
+                    }
+                    50% {
+                        transform: scale(1.1);
+                        opacity: 0.8;
+                    }
+                }
+                
+                .locked-overlay-parent button:disabled,
+                .locked-overlay-parent select:disabled,
+                .locked-overlay-parent input:disabled {
+                    cursor: not-allowed !important;
+                    opacity: 0.5 !important;
+                }
+                
+                .door-item[style*="pointer-events: none"] {
+                    cursor: not-allowed !important;
+                }
+                
+                .door-item[style*="pointer-events: none"]:hover {
+                    transform: none !important;
+                    box-shadow: none !important;
+                }
+                
+                .login-required-banner {
+                    animation: slideDown 0.5s ease-out;
+                }
+                
+                @keyframes slideDown {
+                    from {
+                        transform: translateX(-50%) translateY(-20px);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(-50%) translateY(0);
+                        opacity: 1;
+                    }
+                }
+                
+                .banner-close-btn {
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+                
+                .banner-close-btn:hover {
+                    transform: scale(1.1);
+                    opacity: 1 !important;
+                }
+            </style>
+        </xpath>
+    </template>
+
+    <template id="tryon_page" name="Halaman TryOn Fortress">
+        <t t-call="website.layout">            
+            <div id="wrap" class="oe_structure">
+                <div t-att-data-is-logged-in="is_logged_in" id="tryonApp" class="tryon-wrapper">
+                    
+                <!-- ULTRA COMPACT CENTERED HEADER -->
+                <section class="tryon-header" style="padding: 0.05rem 0 !important; min-height: 28px !important; display: flex; align-items: center; justify-content: center;">
+                    <h5 class="mb-0" style="font-weight: 800; line-height: 1; text-align: center;">
+                        <i class="fa fa-door-open mr-2" style="color: #d4af37; font-size: 0.9rem;"></i>
+                        <span class="fortress-title-white">FORTRESS</span>
+                        <span class="fortress-title-gold ml-2">VIRTUAL TRY-ON</span>
+                    </h5>
+                </section>
+
+                    <!-- LOGIN BANNER -->
+                    <t t-if="not is_logged_in">
+                        <div id="loginBanner" class="login-required-banner position-fixed" style="top: 60px; left: 50%; transform: translateX(-50%); z-index: 9999; max-width: 600px; width: 90%;">
+                            <div class="alert alert-warning shadow-lg mb-0" style="border: 3px solid #d4af37; border-radius: 12px; background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);">
+                                <div class="d-flex align-items-start">
+                                    <i class="fa fa-lock fa-3x mr-4" style="color: #d4af37; margin-top: 4px;"></i>
+                                    <div class="flex-grow-1">
+                                        <h5 class="font-weight-bold mb-2" style="color: #1a1a1a;">
+                                            Login Diperlukan
+                                        </h5>
+                                        <p class="mb-3 small" style="color: #6c757d;">
+                                            Silakan login untuk menggunakan fitur Virtual Try-On
+                                        </p>
+                                        <a href="/web/login?redirect=/tryon?from_login=true" class="btn btn-warning btn-sm font-weight-bold" style="padding: 8px 20px; background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%) !important; border: none;">
+                                            <i class="fa fa-sign-in-alt mr-1"></i>Login Sekarang
+                                        </a>
+                                    </div>
+                                    <button type="button" class="banner-close-btn ml-3" onclick="document.getElementById('loginBanner').style.display='none'" style="background: none; border: none; font-size: 1.8rem; color: #6c757d; opacity: 0.6; line-height: 1; padding: 0; width: 30px; height: 30px;">
+                                        <span>×</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- MAIN SECTION - 2 COLUMNS (CANVAS 66% & CATALOG 33%) -->
+                    <section class="tryon-main py-4">
+                        <div class="container-fluid">
+                            <div class="row g-3">
+                                
+                                <!-- CANVAS AREA - EXPANDED (col-lg-8-custom = 66.67%) -->
+                                <div class="col-lg-8 col-12">
+                                    <div class="card shadow-lg canvas-section-outline" t-att-class="'locked-overlay-parent' if not is_logged_in else ''">
+                                        <t t-if="not is_logged_in">
+                                            <div class="locked-overlay">
+                                                <i class="fa fa-lock"></i>
+                                            </div>
+                                        </t>
+                                        
+                                        <!-- HEADER WITH CONTROLS -->
+                                        <div class="card-header py-2">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-4">
+                                                    <h6 class="mb-0 font-weight-bold">
+                                                        <i class="fa fa-eye mr-2"></i>Canvas Preview Langsung
+                                                    </h6>
+                                                </div>
+                                                <div class="col-md-8 text-right">
+                                                    <!-- Hidden File Input -->
+                                                    <input type="file" id="houseImageInput" accept="image/*" style="display: none;" t-att-disabled="'disabled' if not is_logged_in else None"/>
+                                                    
+                                                    <!-- Upload Button -->
+                                                    <button id="uploadBtn" class="btn btn-warning btn-sm mr-2" t-att-disabled="'disabled' if not is_logged_in else None" style="padding: 6px 12px; font-size: 0.8rem;">
+                                                        <i class="fa fa-upload mr-1"></i>Unggah Foto
+                                                    </button>
+                                                    
+                                                    <!-- Save Button -->
+                                                    <button id="saveBtn" class="btn btn-save btn-sm mr-2" disabled="disabled" style="padding: 6px 12px; font-size: 0.8rem;">
+                                                        <i class="fa fa-download mr-1"></i>Simpan
+                                                    </button>
+                                                    
+                                                    <!-- Inline Brightness Control -->
+                                                    <div id="brightnessControl" class="d-none d-inline-block align-middle mr-2" style="width: 180px; vertical-align: middle;">
+                                                        <label class="small mb-0 mr-2" style="font-size: 0.75rem; display: inline;">
+                                                            <i class="fa fa-sun" style="color: #d4af37;"></i>
+                                                        </label>
+                                                        <input type="range" id="brightnessSlider" min="0.4" max="1.6" step="0.05" value="1" class="form-range d-inline-block" style="width: 100px; vertical-align: middle; height: 4px;"/>
+                                                        <span id="brightnessValue" class="badge bg-warning ml-1" style="font-size: 0.7rem;">100%</span>
+                                                    </div>
+                                                    
+                                                    <!-- FLOATING IMAGE ADJUST PANEL -->
+                                                    <div id="imageAdjustPanel" class="d-none position-absolute" style="top: 60px; right: 20px; width: 320px; background: white; border: 2px solid #d4af37; border-radius: 8px; padding: 15px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                                                        <h6 class="font-weight-bold mb-3" style="color: #d4af37;">
+                                                            <i class="fa fa-search-plus mr-2"></i>Sesuaikan Gambar
+                                                        </h6>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label class="small font-weight-bold mb-2">Tingkat Zoom</label>
+                                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                                <button id="zoomOutBtn" class="btn btn-sm btn-outline-secondary" style="width: 32px; height: 32px; padding: 0;">
+                                                                    <i class="fa fa-minus" style="font-size: 0.7rem;"></i>
+                                                                </button>
+                                                                <input type="range" id="zoomSlider" min="0.1" max="3" step="0.05" value="1" class="form-range flex-grow-1" style="accent-color: #d4af37;"/>
+                                                                <button id="zoomInBtn" class="btn btn-sm btn-outline-secondary" style="width: 32px; height: 32px; padding: 0;">
+                                                                    <i class="fa fa-plus" style="font-size: 0.7rem;"></i>
+                                                                </button>
+                                                            </div>
+                                                            <div class="text-center">
+                                                                <span id="zoomValue" class="badge bg-warning" style="font-size: 0.8rem;">100%</span>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="d-flex gap-2 mt-3">
+                                                            <button id="resetImageBtn" class="btn btn-outline-warning btn-sm flex-fill">
+                                                                <i class="fa fa-undo mr-1"></i>Reset
+                                                            </button>
+                                                            <button id="confirmImageBtn" class="btn btn-success btn-sm flex-fill">
+                                                                <i class="fa fa-check mr-1"></i>Konfirmasi
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- FLOATING FRAME SETUP PANEL -->
+                                                    <div id="frameSetupPanel" class="d-none position-absolute" style="top: 60px; right: 20px; width: 320px; background: white; border: 2px solid #d4af37; border-radius: 8px; padding: 15px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                                                        <h6 class="font-weight-bold mb-3" style="color: #d4af37;">
+                                                            <i class="fa fa-vector-square mr-2"></i>Setup Frame Pintu
+                                                        </h6>
+                                                        
+                                                        <p class="small mb-3" style="color: #6c757d;">
+                                                            Gunakan mode <strong>Reshape</strong> untuk menyeret 4 sudut frame sesuai pintu
+                                                        </p>
+                                                        
+                                                        <div class="d-flex gap-2">
+                                                            <button id="resetFrameBtn" class="btn btn-outline-warning btn-sm flex-fill">
+                                                                <i class="fa fa-undo mr-1"></i>Reset
+                                                            </button>
+                                                            <button id="confirmFrameBtn" class="btn btn-success btn-sm flex-fill">
+                                                                <i class="fa fa-check mr-1"></i>Konfirmasi
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- CANVAS BODY - LARGER HEIGHT -->
+                                        <div class="card-body p-0">
+                                            <div id="previewContainer" class="position-relative" style="width: 100%; height: 650px; overflow: hidden;">
+                                                <div class="text-center" id="placeholderText" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; z-index: 1;">
+                                                    <i class="fa fa-cloud-upload-alt fa-5x mb-4" style="opacity: 0.3;"></i>
+                                                    <h4 class="font-weight-bold mb-2">Unggah Foto Rumah Anda</h4>
+                                                    <p class="text-muted mb-3" style="font-size: 0.95rem;">
+                                                        AI akan otomatis mendeteksi posisi pintu
+                                                    </p>
+                                                    <div style="max-width: 400px; margin: 0 auto; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 12px; border: 2px solid #d4af37;">
+                                                        <p class="small mb-0" style="color: #1a1a1a;">
+                                                            <i class="fa fa-info-circle mr-1" style="color: #d4af37;"></i>
+                                                            Format yang didukung: JPG, PNG (Maks 10MB)
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                
+                                                <canvas id="previewCanvas" class="d-none" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 100%; max-height: 100%;"></canvas>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- FOOTER - EDIT MODES - MEDIUM SIZE -->
+                                        <div class="card-footer py-1">
+                                            <div class="btn-group w-100" role="group">
+                                                <button class="btn btn-outline-secondary btn-sm active" data-mode="view" t-att-disabled="'disabled' if not is_logged_in else None" style="padding: 10px 14px; font-size: 0.85rem;">
+                                                    <i class="fa fa-eye" style="font-size: 0.95rem;"></i><span class="d-none d-md-inline ml-1">Lihat</span>
+                                                </button>
+                                                <button class="btn btn-outline-secondary btn-sm" data-mode="move" t-att-disabled="'disabled' if not is_logged_in else None" style="padding: 10px 14px; font-size: 0.85rem;">
+                                                    <i class="fa fa-arrows-alt" style="font-size: 0.95rem;"></i><span class="d-none d-md-inline ml-1">Pindah</span>
+                                                </button>
+                                                <button class="btn btn-outline-secondary btn-sm" data-mode="resize" t-att-disabled="'disabled' if not is_logged_in else None" style="padding: 10px 14px; font-size: 0.85rem;">
+                                                    <i class="fa fa-expand-arrows-alt" style="font-size: 0.95rem;"></i><span class="d-none d-md-inline ml-1">Reshape</span>
+                                                </button>
+                                                <button class="btn btn-outline-secondary btn-sm" data-mode="size" t-att-disabled="'disabled' if not is_logged_in else None" style="padding: 10px 14px; font-size: 0.85rem;">
+                                                    <i class="fa fa-search-plus" style="font-size: 0.95rem;"></i><span class="d-none d-md-inline ml-1">Skala</span>
+                                                </button>
+                                            </div>
+                                            
+                                            <!-- VARIANT SELECTOR tetap sama -->
+                                            <div class="variant-selector mt-3 pt-3" style="border-top: 2px solid #d4af37; display: none;" id="variantSelector">
+                                                <div class="row">
+                                                    <!-- COLOR BUTTONS - LEFT SIDE -->
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="small font-weight-bold mb-2 d-block" style="color: #1a1a1a;">
+                                                            <i class="fa fa-palette mr-1" style="color: #d4af37;"></i>Warna
+                                                        </label>
+                                                        <div id="colorButtons" class="d-flex flex-wrap gap-2">
+                                                            <!-- Removed default "Semua" button per UX: auto-select variant from product -->
+                                                            <t t-foreach="colors" t-as="color">
+                                                                <button class="btn btn-sm btn-variant" 
+                                                                        t-att-data-color-id="color['id']"
+                                                                        t-att-data-color-name="color['name']"
+                                                                        t-att-disabled="'disabled' if not is_logged_in else None"
+                                                                        style="min-width: 70px;">
+                                                                    <t t-esc="color['name']"/>
+                                                                </button>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- HANDLE BUTTONS - RIGHT SIDE -->
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="small font-weight-bold mb-2 d-block" style="color: #1a1a1a;">
+                                                            <i class="fa fa-hand-paper mr-1" style="color: #d4af37;"></i>Handle
+                                                        </label>
+                                                        <div id="handleButtons" class="d-flex flex-wrap gap-2">
+                                                            <!-- Removed default "Semua" button per UX: auto-select variant from product -->
+                                                            <t t-foreach="handles" t-as="handle">
+                                                                <button class="btn btn-sm btn-variant" 
+                                                                        t-att-data-handle-id="handle['id']"
+                                                                        t-att-data-handle-name="handle['name']"
+                                                                        t-att-disabled="'disabled' if not is_logged_in else None"
+                                                                        style="min-width: 70px;">
+                                                                    <t t-esc="handle['name']"/>
+                                                                </button>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="text-center mt-2">
+                                                    <small class="text-muted" style="font-size: 0.7rem;">
+                                                        <i class="fa fa-info-circle mr-1"></i>Klik warna/handle untuk melihat variant
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- DOOR CATALOG - RIGHT SIDE (col-lg-4-custom = 33.33%) - LARGER SIZE -->
+                                <div class="col-lg-4 col-12">
+                                    <div class="card shadow-lg h-100 catalog-section-outline" t-att-class="'locked-overlay-parent' if not is_logged_in else ''">
+                                        <t t-if="not is_logged_in">
+                                            <div class="locked-overlay">
+                                                <i class="fa fa-lock"></i>
+                                            </div>
+                                        </t>
+                                        
+                                        <div class="card-header py-3">
+                                            <h6 class="mb-2 font-weight-bold">
+                                                <i class="fa fa-th mr-2"></i>Katalog Pintu
+                                            </h6>
+                                            <select id="categoryFilter" class="form-select form-select-sm mt-2" style="border: 2px solid #d4af37; font-size: 0.75rem;" t-att-disabled="'disabled' if not is_logged_in else None">
+                                                <option value="">Semua Kategori</option>
+                                                <t t-foreach="categories" t-as="category">
+                                                    <option t-att-value="category['id']">
+                                                        <t t-esc="category['name']"/> (<t t-esc="category['door_count']"/>)
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="card-body p-3" style="height: 600px; overflow-y: auto; overflow-x: hidden; position: relative;" id="doorCatalogBody">
+                                            <div id="catalogOverlay" class="catalog-disabled-overlay" style="display: block;">
+                                                <div class="text-center">
+                                                    <i class="fa fa-cloud-upload-alt fa-3x mb-3" style="color: #d4af37; opacity: 0.5;"></i>
+                                                    <p style="color: #6c757d; font-weight: 600;">Unggah foto terlebih dahulu</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div id="doorGrid" class="row g-2">
+                                                <t t-foreach="doors" t-as="door">
+                                                    <div class="col-12 col-sm-6 col-md-4 mb-3">
+                                                        <div class="door-item card door-item-disabled" 
+                                                            t-att-data-door-id="door['id']"
+                                                            t-att-data-door-image="door['image_url']"
+                                                            t-att-data-door-name="door['name']"
+                                                            t-att-data-door-price="door['price']"
+                                                            t-att-data-door-currency="door['currency']"
+                                                            t-att-data-door-category="door['category']"
+                                                            t-att-style="'pointer-events: none; opacity: 0.6;' if not is_logged_in else 'pointer-events: none; opacity: 0.5;'">
+                                                            <div class="position-relative">
+                                                                <img t-att-src="door['image_url']" 
+                                                                    class="card-img-top" 
+                                                                    t-att-alt="door['name']"
+                                                                    t-att-style="'height: 200px; object-fit: contain; padding: 10px; background: #f8f9fa;' + (' filter: blur(8px);' if not is_logged_in else ' filter: blur(3px);')"/>
+                                                                <t t-if="not is_logged_in">
+                                                                    <div class="position-absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                                                        <i class="fa fa-lock fa-2x" style="color: #d4af37; opacity: 0.8;"></i>
+                                                                    </div>
+                                                                </t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                            
+                                            <div id="doorGridLoading" class="text-center py-4 d-none">
+                                                <div class="spinner-border text-warning" role="status">
+                                                    <span class="sr-only">Memuat...</span>
+                                                </div>
+                                                <p class="mt-2 text-muted small">Memuat pintu...</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card-footer py-2" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-top: 2px solid #d4af37;">
+                                            <div id="paginationContainer" class="d-flex justify-content-between align-items-center">
+                                                <button id="prevPageBtn" class="btn btn-sm btn-outline-secondary" disabled="disabled" style="border-radius: 20px; padding: 5px 15px;" t-att-disabled="'disabled' if not is_logged_in else 'disabled'">
+                                                    <i class="fa fa-chevron-left"></i>
+                                                </button>
+                                                
+                                                <div class="pagination-info text-center flex-grow-1">
+                                                    <small class="font-weight-bold" style="color: #1a1a1a;">
+                                                        Halaman <span id="currentPageNum">1</span> dari <span id="totalPagesNum" t-esc="total_pages"/>
+                                                    </small>
+                                                    <br/>
+                                                    <small class="text-muted" style="font-size: 0.7rem;">
+                                                        <span id="itemsRange"></span>
+                                                    </small>
+                                                </div>
+                                                
+                                                <button id="nextPageBtn" class="btn btn-sm btn-warning" disabled="disabled" style="border-radius: 20px; padding: 5px 15px; font-weight: 600;" t-att-disabled="'disabled' if not is_logged_in else 'disabled'">
+                                                    <i class="fa fa-chevron-right"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FEATURES SECTION - COMPACT -->
+                    <section class="py-3 features-section" style="margin-bottom: 0; padding-bottom: 1.5rem !important;">
+                        <div class="features-overlay"></div>
+                        
+                        <div class="container" style="position: relative; z-index: 1;">
+                            <div class="text-center mb-3">
+                                <h3 class="font-weight-bold mb-2" style="color: #d4af37; font-size: 1.3rem;">
+                                    ⚡ Cara Kerja
+                                </h3>
+                                <p class="text-white-50" style="font-size: 0.85rem;">Proses 4 langkah sederhana untuk memvisualisasikan pintu sempurna Anda</p>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-2">
+                                    <div class="feature-item" style="padding: 10px;">
+                                        <div class="feature-icon-wrapper mb-2">
+                                            <div class="feature-icon-circle" style="width: 45px; height: 45px;">
+                                                <span class="feature-emoji" style="font-size: 1.3rem;">📤</span>
+                                            </div>
+                                        </div>
+                                        <h6 class="font-weight-bold" style="color: white; font-size: 0.85rem;">1. Unggah</h6>
+                                        <p style="color: #e0e0e0; font-size: 0.75rem; margin-bottom: 0;">Unggah foto rumah atau ruangan Anda</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="feature-item" style="padding: 10px;">
+                                        <div class="feature-icon-wrapper mb-2">
+                                            <div class="feature-icon-circle" style="width: 45px; height: 45px;">
+                                                <span class="feature-emoji" style="font-size: 1.3rem;">🎯</span>
+                                            </div>
+                                        </div>
+                                        <h6 class="font-weight-bold" style="color: white; font-size: 0.85rem;">2. Setup Frame</h6>
+                                        <p style="color: #e0e0e0; font-size: 0.75rem; margin-bottom: 0;">Tentukan area pintu dengan 4 titik</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="feature-item" style="padding: 10px;">
+                                        <div class="feature-icon-wrapper mb-2">
+                                            <div class="feature-icon-circle" style="width: 45px; height: 45px;">
+                                                <span class="feature-emoji" style="font-size: 1.3rem;">🚪</span>
+                                            </div>
+                                        </div>
+                                        <h6 class="font-weight-bold" style="color: white; font-size: 0.85rem;">3. Pilih Pintu</h6>
+                                        <p style="color: #e0e0e0; font-size: 0.75rem; margin-bottom: 0;">Pilih model pintu dari katalog</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="feature-item" style="padding: 10px;">
+                                        <div class="feature-icon-wrapper mb-2">
+                                            <div class="feature-icon-circle" style="width: 45px; height: 45px;">
+                                                <span class="feature-emoji" style="font-size: 1.3rem;">💾</span>
+                                            </div>
+                                        </div>
+                                        <h6 class="font-weight-bold" style="color: white; font-size: 0.85rem;">4. Simpan</h6>
+                                        <p style="color: #e0e0e0; font-size: 0.75rem; margin-bottom: 0;">Download hasil dalam kualitas HD</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

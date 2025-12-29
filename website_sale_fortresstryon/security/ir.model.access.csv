@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_color_user,product.color.user,model_product_color,base.group_user,1,0,0,0
+access_product_color_manager,product.color.manager,model_product_color,sales_team.group_sale_manager,1,1,1,1
+access_product_handle_user,product.handle.user,model_product_handle,base.group_user,1,0,0,0
+access_product_handle_manager,product.handle.manager,model_product_handle,sales_team.group_sale_manager,1,1,1,1

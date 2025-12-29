@@ -1,0 +1,877 @@
+/* ============================================
+   FORTRESS TRYON - DARK & GOLD THEME - COMPACT LAYOUT
+   ============================================ */
+
+:root {
+    --fortress-black: #000000;
+    --fortress-dark-gray: #1a1a1a;
+    --fortress-gold: #d4af37;
+    --fortress-yellow: #ffd700;
+    --gradient-gold: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+    --gradient-dark: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    --shadow-gold: rgba(212, 175, 55, 0.3);
+}
+
+/* ============================================
+   COMPACT HEADER - ULTRA MINIMAL
+   ============================================ */
+.tryon-header {
+    background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%) !important;
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    border-bottom: 2px solid var(--fortress-gold);
+    padding: 0.15rem 0 !important;
+    min-height: 35px !important;
+}
+
+.tryon-header h5 {
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.tryon-header .row {
+    min-height: auto !important;
+    margin: 0 !important;
+}
+
+.tryon-header .container-fluid {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* FORTRESS Title - Bold White with Text Shadow - COMPACT */
+.fortress-title-white {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+}
+
+/* VIRTUAL TRY-ON Title - Bold Gold with Glow - COMPACT */
+.fortress-title-gold {
+    color: #d4af37 !important;
+    font-weight: 800 !important;
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(212, 175, 55, 0.6);
+    letter-spacing: 0.5px;
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+}
+
+/* ============================================
+   MAIN SECTION
+   ============================================ */
+.tryon-main {
+    background: linear-gradient(to bottom, #f5f7fa 0%, #ffffff 50%, #f0f8ff 100%);
+}
+
+/* ============================================
+   CARDS - DARK THEME
+   ============================================ */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid var(--fortress-dark-gray);
+}
+
+.card-header {
+    background: var(--gradient-dark) !important;
+    color: white !important;
+    border-bottom: 3px solid var(--fortress-gold) !important;
+    font-weight: 600;
+}
+
+.card-header h6 {
+    color: white !important;
+    font-size: 0.9rem !important;
+}
+
+.card-header i {
+    color: var(--fortress-gold);
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px var(--shadow-gold);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   CANVAS HEADER CONTROLS - COMPACT
+   ============================================ */
+.card-header .btn-sm {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+}
+
+.card-header .row {
+    align-items: center;
+}
+
+/* ============================================
+   INLINE BRIGHTNESS CONTROL
+   ============================================ */
+#brightnessControl.d-inline-block {
+    position: relative;
+    top: -2px;
+    vertical-align: middle;
+}
+
+#brightnessControl label {
+    display: inline-block;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#brightnessControl .form-range {
+    height: 4px;
+    cursor: pointer;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+#brightnessControl .badge {
+    background: var(--gradient-gold) !important;
+    color: var(--fortress-black) !important;
+    font-size: 0.7rem !important;
+    padding: 3px 8px !important;
+    vertical-align: middle;
+}
+
+#brightnessControl i.fa-sun {
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   FLOATING PANELS - OVERLAY STYLE
+   ============================================ */
+#imageAdjustPanel,
+#frameSetupPanel {
+    animation: slideInRight 0.3s ease-out;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#imageAdjustPanel h6,
+#frameSetupPanel h6 {
+    color: var(--fortress-gold) !important;
+    font-size: 0.95rem !important;
+}
+
+#imageAdjustPanel .form-range,
+#frameSetupPanel .form-range {
+    accent-color: var(--fortress-gold);
+}
+
+#imageAdjustPanel .badge {
+    background: var(--gradient-gold) !important;
+    color: var(--fortress-black) !important;
+}
+
+/* Zoom Buttons - Fix pressed look */
+#zoomOutBtn,
+#zoomInBtn {
+    border: 2px solid #d4af37 !important;
+    background: transparent !important;
+    color: #d4af37 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+}
+
+#zoomOutBtn:hover,
+#zoomInBtn:hover {
+    background: rgba(212, 175, 55, 0.1) !important;
+    border-color: #ffd700 !important;
+    color: #ffd700 !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+#zoomOutBtn:active,
+#zoomInBtn:active {
+    background: rgba(212, 175, 55, 0.2) !important;
+    transform: scale(0.95) !important;
+}
+
+#zoomOutBtn:focus,
+#zoomInBtn:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* ============================================
+   DOOR CATALOG ITEMS
+   ============================================ */
+.door-item {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #dee2e6 !important;
+    background: white;
+    height: 100%;
+}
+
+.door-item img {
+    height: 160px !important; 
+    object-fit: contain !important;
+}
+
+.door-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px var(--shadow-gold) !important;
+    border-color: var(--fortress-gold) !important;
+}
+
+.door-item.selected {
+    border: 3px solid var(--fortress-gold) !important;
+    box-shadow: 0 0 30px var(--shadow-gold) !important;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+}
+
+.door-item .card-title {
+    color: var(--fortress-black);
+    font-weight: 600;
+}
+
+.door-item .text-primary {
+    color: var(--fortress-gold) !important;
+    font-weight: 700;
+}
+
+/* ============================================
+   PREVIEW CANVAS
+   ============================================ */
+#previewCanvas {
+    border-radius: 0;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#previewContainer {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%) !important;
+    height: 650px !important;
+}
+
+@media (max-width: 1199px) {
+    #previewContainer {
+        height: 550px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    #previewContainer {
+        height: 400px !important;
+    }
+}
+
+/* ============================================
+   BUTTONS - GOLD THEME
+   ============================================ */
+.btn-warning,
+#uploadBtn {
+    background: var(--gradient-gold) !important;
+    border: none !important;
+    color: var(--fortress-black) !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px var(--shadow-gold) !important;
+}
+
+.btn-warning:hover,
+#uploadBtn:hover {
+    background: var(--fortress-yellow) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px var(--shadow-gold) !important;
+}
+
+/* Save Button - Custom Gold/Black Theme */
+.btn-save {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+    border: 2px solid var(--fortress-gold) !important;
+    color: var(--fortress-gold) !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2) !important;
+}
+
+.btn-save:hover:not(:disabled) {
+    background: var(--gradient-gold) !important;
+    color: var(--fortress-black) !important;
+    border-color: var(--fortress-gold) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px var(--shadow-gold) !important;
+}
+
+.btn-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #dee2e6 !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3) !important;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4) !important;
+}
+
+/* ============================================
+   EDIT MODE BUTTONS - FOOTER
+   ============================================ */
+.btn-group .btn-outline-secondary {
+    border-color: var(--fortress-dark-gray) !important;
+    color: var(--fortress-dark-gray) !important;
+    transition: all 0.3s ease;
+}
+
+.btn-group .btn-outline-secondary:hover {
+    background: var(--fortress-gold) !important;
+    color: var(--fortress-black) !important;
+    border-color: var(--fortress-gold) !important;
+}
+
+.btn-group .btn-outline-secondary.active {
+    background: var(--gradient-gold) !important;
+    color: var(--fortress-black) !important;
+    border-color: var(--fortress-gold) !important;
+    box-shadow: 0 2px 8px var(--shadow-gold);
+}
+
+/* ============================================
+   FORM CONTROLS
+   ============================================ */
+.form-select,
+.form-control {
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: var(--fortress-gold);
+    box-shadow: 0 0 0 0.2rem var(--shadow-gold);
+}
+
+.form-range {
+    accent-color: var(--fortress-gold);
+}
+
+/* ============================================
+   FEATURE ICONS - COMPACT SIZE
+   ============================================ */
+.feature-item {
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.feature-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-icon-circle {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 3px 8px rgba(212, 175, 55, 0.5),
+        inset 0 1px 4px rgba(255, 255, 255, 0.3),
+        inset 0 -1px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 2px solid rgba(255, 215, 0, 0.6);
+}
+
+.feature-icon-circle::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, transparent 50%);
+    opacity: 1;
+    z-index: 1;
+}
+
+.feature-icon-circle::after {
+    content: '';
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(255, 215, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 0;
+}
+
+.feature-emoji {
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+}
+
+.feature-item:hover .feature-icon-circle {
+    transform: scale(1.1) rotate(6deg);
+    box-shadow: 
+        0 10px 25px rgba(212, 175, 55, 0.7),
+        0 0 40px rgba(255, 215, 0, 0.5),
+        inset 0 2px 8px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.3);
+    border-color: #ffd700;
+}
+
+.feature-item:hover .feature-icon-circle::after {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.feature-item:hover .feature-emoji {
+    transform: scale(1.1) rotate(-6deg);
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+.spinner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 26, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.spinner-border {
+    border-color: var(--fortress-gold);
+    border-right-color: transparent;
+}
+
+/* ============================================
+   CANVAS CURSORS
+   ============================================ */
+.edit-mode-move {
+    cursor: move !important;
+}
+
+.edit-mode-resize {
+    cursor: nwse-resize !important;
+}
+
+.edit-mode-scale {
+    cursor: zoom-in !important;
+}
+
+/* ============================================
+   SCROLLBAR - GOLD THEME
+   ============================================ */
+.card-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+    background: var(--gradient-gold);
+    border-radius: 10px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+    background: var(--fortress-yellow);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goldGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--shadow-gold);
+    }
+    50% {
+        box-shadow: 0 0 40px var(--fortress-gold);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+    }
+}
+
+.door-item {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.feature-icon-circle {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+/* ============================================
+   PLACEHOLDER TEXT
+   ============================================ */
+#placeholderText {
+    color: var(--fortress-gold) !important;
+}
+
+#placeholderText i {
+    color: var(--fortress-gold);
+    opacity: 0.5;
+}
+
+/* ============================================
+   CARD FOOTER
+   ============================================ */
+.card-footer {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    border-top: 2px solid var(--fortress-gold) !important;
+}
+
+/* ============================================
+   FEATURES SECTION - COMPACT
+   ============================================ */
+.features-section {
+    background-image: url('/website_sale_fortresstryon/static/src/img/background_black_white_light.png');
+    background-size: cover;
+    background-position: 100% 0%;
+    background-attachment: scroll;
+    position: relative;
+    border-top: 2px solid #d4af37;
+    margin-bottom: 0 !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+.features-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* Remove white space below features */
+.features-section + * {
+    margin-top: 0 !important;
+}
+
+#wrap {
+    padding-bottom: 0 !important;
+}
+
+#wrap > section:last-child,
+#wrap > .oe_structure:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.oe_structure {
+    margin-bottom: 0 !important;
+}
+
+footer {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+body > #wrap {
+    margin-bottom: 0 !important;
+}
+
+#wrapwrap {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* ============================================
+   CATALOG DISABLED OVERLAY
+   ============================================ */
+.catalog-disabled-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    backdrop-filter: blur(2px);
+}
+
+.door-item-disabled {
+    pointer-events: none !important;
+    opacity: 0.5 !important;
+    filter: grayscale(50%);
+}
+
+.door-item-disabled img {
+    filter: blur(3px) !important;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1199px) {
+    .col-lg-10 {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .tryon-header h5 {
+        font-size: 0.9rem !important;
+    }
+    
+    .fortress-title-white,
+    .fortress-title-gold {
+        font-size: 0.9rem !important;
+    }
+    
+    /* Move floating panels to bottom on tablet */
+    #imageAdjustPanel,
+    #frameSetupPanel {
+        top: auto !important;
+        bottom: 10px !important;
+        right: 10px !important;
+        left: 10px !important;
+        width: auto !important;
+    }
+    
+    .feature-icon-circle {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .feature-emoji {
+        font-size: 1.2rem;
+    }
+    
+    /* Stack header buttons on tablet */
+    .card-header .col-md-8 {
+        text-align: left !important;
+        margin-top: 10px;
+    }
+    
+    .card-header .btn-sm {
+        font-size: 0.75rem !important;
+        padding: 5px 10px !important;
+    }
+    
+    #brightnessControl.d-inline-block {
+        width: 150px;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Mobile specific */
+    .tryon-header h5 {
+        font-size: 0.8rem !important;
+    }
+    
+    .fortress-title-white,
+    .fortress-title-gold {
+        font-size: 0.8rem !important;
+        letter-spacing: 0.3px;
+    }
+    
+    .card-header h6 {
+        font-size: 0.8rem !important;
+    }
+    
+    .card-header .btn-sm {
+        font-size: 0.7rem !important;
+        padding: 4px 8px !important;
+        margin-bottom: 5px;
+    }
+    
+    #brightnessControl.d-inline-block {
+        display: block !important;
+        width: 100% !important;
+        margin-top: 10px;
+    }
+    
+    /* Floating panels full width on mobile */
+    #imageAdjustPanel,
+    #frameSetupPanel {
+        bottom: 5px !important;
+        left: 5px !important;
+        right: 5px !important;
+        width: auto !important;
+    }
+    
+    .feature-icon-circle {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .feature-emoji {
+        font-size: 1.1rem !important;
+    }
+    
+    .feature-item h6 {
+        font-size: 0.75rem;
+    }
+    
+    .feature-item p {
+        font-size: 0.65rem;
+    }
+    
+    /* Edit mode buttons smaller on mobile */
+    .btn-group .btn-outline-secondary {
+        font-size: 0.75rem !important;
+        padding: 8px 6px !important;
+    }
+}
+
+/* ============================================
+   ADDITIONAL ENHANCEMENTS
+   ============================================ */
+.tryon-header h2 i,
+.tryon-header h5 i {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.btn-save i,
+.btn-warning i,
+#uploadBtn i {
+    transition: transform 0.3s ease;
+}
+
+.btn-save:hover i,
+.btn-warning:hover i,
+#uploadBtn:hover i {
+    transform: translateY(-2px);
+}
+
+/* Notification Improvements */
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Gap utilities for flexbox (Bootstrap 4 compatible) */
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+
+/* Flex-fill utility */
+.flex-fill {
+    flex: 1 1 auto !important;
+}
+
+/* ============================================
+   VARIANT BUTTONS STYLING
+   ============================================ */
+.btn-variant {
+    background: white !important;
+    border: 2px solid #dee2e6 !important;
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    padding: 8px 16px !important;
+    transition: all 0.3s ease !important;
+    border-radius: 6px !important;
+}
+
+.btn-variant:hover:not(:disabled) {
+    background: #f8f9fa !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(212, 175, 55, 0.2) !important;
+}
+
+.btn-variant.active {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%) !important;
+    border-color: #d4af37 !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4) !important;
+}
+
+.btn-variant:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+#colorButtons,
+#handleButtons {
+    gap: 8px;
+}
+
+/* Responsive adjustments for variant buttons */
+@media (max-width: 767px) {
+    .btn-variant {
+        font-size: 0.7rem !important;
+        padding: 6px 12px !important;
+        min-width: 60px !important;
+    }
+}

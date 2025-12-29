@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Door Colors -->
+        <record id="door_color_black" model="product.color">
+            <field name="name">Black</field>
+            <field name="code">B</field>
+        </record>
+
+        <record id="door_color_white" model="product.color">
+            <field name="name">White</field>
+            <field name="code">W</field>
+        </record>
+
+        <record id="door_color_wood" model="product.color">
+            <field name="name">Urat Kayu</field>
+            <field name="code">UK</field>
+        </record>
+
+        <!-- Door Handles -->
+        <record id="door_handle_left" model="product.handle">
+            <field name="name">Left</field>
+            <field name="code">L</field>
+        </record>
+
+        <record id="door_handle_right" model="product.handle">
+            <field name="name">Right</field>
+            <field name="code">R</field>
+        </record>
+    </data>
+</odoo>

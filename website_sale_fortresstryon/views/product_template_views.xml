@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add alias_name field below Product Name -->
+    <record id="product_template_form_view_alias_name" model="ir.ui.view">
+        <field name="name">product.template.form.alias.name</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <label for="alias_name" string="Alias Name" attrs="{'invisible': [('is_door', '=', False)]}"/>
+                <h2 attrs="{'invisible': [('is_door', '=', False)]}">
+                    <field name="alias_name" 
+                        class="o_text_overflow" 
+                        placeholder="e.g., FORTRESS 90.16"
+                        attrs="{'invisible': [('is_door', '=', False)]}"/>
+                </h2>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add is_door field -->
+    <record id="product_template_form_view_tryon_field" model="ir.ui.view">
+        <field name="name">product.template.form.tryon.field</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="is_door" string="🚪 Is Door Product"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Add TryOn Tab with Color and Handle -->
+    <record id="product_template_form_view_tryon_tab" model="ir.ui.view">
+        <field name="name">product.template.form.tryon.tab</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="🎨 TryOn Settings" attrs="{'invisible': [('is_door', '=', False)]}">
+                    <group>
+                        <group string="Door Specifications">
+                            <field name="door_style"/>
+                            <field name="door_material"/>
+                            <field name="door_width"/>
+                            <field name="door_height"/>
+                        </group>
+                        <group string="Door Variants">
+                            <field name="door_color_id" options="{'no_create': True}"/>
+                            <field name="door_handle_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="TryOn Display Image">
+                            <field name="tryon_image" widget="image" class="oe_avatar"/>
+                            <p class="text-muted">
+                                <small>💡 Tip: Use transparent PNG for best results</small>
+                            </p>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="product_template_tree_view_tryon" model="ir.ui.view">
+        <field name="name">product.template.tree.tryon</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="alias_name" optional="show"/>
+                <field name="is_door" optional="hide"/>
+                <field name="door_style" optional="hide"/>
+                <field name="door_color_id" optional="hide"/>
+                <field name="door_handle_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="product_template_search_view_tryon" model="ir.ui.view">
+        <field name="name">product.template.search.tryon</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="consumable" position="after">
+                <separator/>
+                <filter string="🚪 Door Products" name="door_products" domain="[('is_door', '=', True)]"/>
+            </filter>
+            <field name="name" position="after">
+                <field name="alias_name"/>
+                <field name="door_color_id"/>
+                <field name="door_handle_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Color Management -->
+    <record id="product_color_tree_view" model="ir.ui.view">
+        <field name="name">product.color.tree</field>
+        <field name="model">product.color</field>
+        <field name="arch" type="xml">
+            <tree string="Door Colors" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_color_form_view" model="ir.ui.view">
+        <field name="name">product.color.form</field>
+        <field name="model">product.color</field>
+        <field name="arch" type="xml">
+            <form string="Door Color">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_color" model="ir.actions.act_window">
+        <field name="name">Door Colors</field>
+        <field name="res_model">product.color</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Handle Management -->
+    <record id="product_handle_tree_view" model="ir.ui.view">
+        <field name="name">product.handle.tree</field>
+        <field name="model">product.handle</field>
+        <field name="arch" type="xml">
+            <tree string="Door Handles" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_handle_form_view" model="ir.ui.view">
+        <field name="name">product.handle.form</field>
+        <field name="model">product.handle</field>
+        <field name="arch" type="xml">
+            <form string="Door Handle">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_handle" model="ir.actions.act_window">
+        <field name="name">Door Handles</field>
+        <field name="res_model">product.handle</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_tryon_config" name="TryOn Configuration" 
+              parent="sale.product_menu_catalog" sequence="100"/>
+    
+    <menuitem id="menu_product_color" name="Door Colors" 
+              parent="menu_tryon_config" action="action_product_color" sequence="1"/>
+    
+    <menuitem id="menu_product_handle" name="Door Handles" 
+              parent="menu_tryon_config" action="action_product_handle" sequence="2"/>
+</odoo>
